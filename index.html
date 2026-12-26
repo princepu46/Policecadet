@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นับถอยหลัง 7 เมษายน 2570</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--gold:#e7bd62;--text:#eef3fa;--muted:#9aabc1;--line:#2a3b53;--green:#57d6a0}
+*{box-sizing:border-box}body{margin:0;padding:20px 12px;background:radial-gradient(ellipse at top,#1b2d45,#0b1220 65%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:auto}.hero,.panel{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:22px;margin-bottom:15px}.hero{text-align:center;background:linear-gradient(135deg,#17283e,#101a2a);border-color:#35465d}.kicker{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:.8rem}.hero h1{font-size:clamp(1.5rem,5vw,2.4rem);margin:10px 0}.muted{color:var(--muted)}.count{font-size:clamp(2.8rem,10vw,5rem);font-weight:900;color:var(--gold);line-height:1.1;margin:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#0b1728;border:1px solid var(--line);border-radius:13px;padding:12px}.stat strong{display:block;font-size:1.5rem}.stat span{font-size:.8rem;color:var(--muted)}h2{font-size:1.1rem;margin:0 0 10px}.bar{height:12px;background:#25364b;border-radius:99px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#4bbf92,#e7bd62);transition:width .2s}.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.week{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:var(--text)}.week.complete{border-color:#2b8e68;background:#123327}.week h3{font-size:.95rem;margin:0 0 8px}.week .range{font-size:.78rem;color:var(--muted);margin-bottom:10px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border:1px solid #3b4c63;background:#0d1828;color:#dce6f2;border-radius:8px;font-size:.8rem;cursor:pointer}.day.checked{background:#1e805b;border-color:#57d6a0;color:white;font-weight:800}.weekfoot{font-size:.75rem;color:var(--muted);margin-top:9px}.weekfoot b{color:var(--green)}.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}button.action{border:1px solid var(--line);background:#26374c;color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer}.quote{border-left:3px solid var(--gold);padding-left:12px;line-height:1.6}.note{font-size:.88rem;color:var(--muted);line-height:1.6}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:10px}
+@media(max-width:520px){.weeks{grid-template-columns:1fr}.hero,.panel{padding:16px}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:1.25rem}.day{font-size:.75rem}}
+</style></head>
+<body><main>
+<section class="hero"><div class="kicker">POLICE CADET • DAILY COUNTDOWN</div><h1>มุ่งหน้าสู่ 7 เมษายน 2570</h1><p class="muted">ติ๊กวันให้ผ่าน ครบ 7 วัน = 1 สัปดาห์</p><div class="count"><span id="remain">—</span> <span style="font-size:1rem">วันคงเหลือ</span></div><p class="muted" id="targetText"></p>
+<div class="stats"><div class="stat"><strong id="weeksDone">0 / 14</strong><span>สัปดาห์ที่ครบ 7 วัน</span></div><div class="stat"><strong id="daysDone">0 / 102</strong><span>วันที่ติ๊กผ่าน</span></div><div class="stat"><strong id="pct">0%</strong><span>ความคืบหน้า</span></div></div></section>
+<section class="panel"><h2>ความคืบหน้ารวม</h2><div class="bar"><div class="fill" id="fill"></div></div><p class="note" id="progressNote">เริ่มจากวันนี้ ติ๊กวันต่อวัน</p></section>
+<section class="panel"><h2>ปฏิทินภารกิจรายวัน</h2><p class="note">แตะช่องวันที่เพื่อเช็กว่า “ผ่านวันนี้แล้ว” ระบบจะนับเป็นสัปดาห์ละ 7 วันให้อัตโนมัติ</p><div class="weeks" id="weeks"></div><div class="actions"><button class="action" id="reset">รีเซ็ตเครื่องหมายทั้งหมด</button></div></section>
+<section class="panel"><h2>เป้าหมาย</h2><p class="quote">ไม่ต้องแบก 102 วันพร้อมกัน แค่ผ่านวันนี้ แล้วพรุ่งนี้ค่อยว่ากันใหม่</p><p class="note">เครื่องหมายที่ติ๊กไว้จะบันทึกในเบราว์เซอร์เครื่องนี้</p></section><footer>26 ธันวาคม 2569 — 7 เมษายน 2570</footer>
+</main>
+<script>
+const start=new Date(2026,11,26),end=new Date(2027,3,7),dayMs=86400000;
+const total=Math.round((end-start)/dayMs); // 102 elapsed days
+const key='daily_7apr2570_checks';let checks=JSON.parse(localStorage.getItem(key)||'{}');
+const fmt=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+const weeks=document.getElementById('weeks');
+for(let w=0;w<Math.ceil(total/7);w++){
+ const a=new Date(start.getTime()+w*7*dayMs),b=new Date(Math.min(a.getTime()+6*dayMs,end.getTime()-dayMs));
+ const card=document.createElement('section');card.className='week';card.dataset.week=w;
+ card.innerHTML=`<h3>สัปดาห์ที่ ${String(w+1).padStart(2,'0')}</h3><div class="range">${fmt(a)} – ${fmt(b)}</div><div class="days"></div><div class="weekfoot"></div>`;
+ const days=card.querySelector('.days');
+ for(let d=0;d<7;d++){let date=new Date(a.getTime()+d*dayMs);if(date>=end)break;let idx=Math.round((date-start)/dayMs);let btn=document.createElement('button');btn.className='day';btn.textContent=date.getDate();btn.title=date.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});btn.dataset.idx=idx;btn.addEventListener('click',()=>{checks[idx]=!checks[idx];save();render();});days.appendChild(btn);}
+ weeks.appendChild(card);
+}
+function save(){localStorage.setItem(key,JSON.stringify(checks));}
+function render(){
+ let done=0;for(let i=0;i<total;i++)if(checks[i])done++;
+ let full=Math.floor(done/7),pct=Math.round(done/total*100);
+ document.querySelectorAll('.week').forEach(card=>{let w=+card.dataset.week,ct=0;card.querySelectorAll('.day').forEach(btn=>{let on=!!checks[btn.dataset.idx];btn.classList.toggle('checked',on);btn.textContent=on?'✓':new Date(start.getTime()+btn.dataset.idx*dayMs).getDate();if(on)ct++;});card.classList.toggle('complete',ct===7);card.querySelector('.weekfoot').innerHTML=`ผ่านแล้ว <b>${ct} / ${card.querySelectorAll('.day').length} วัน</b>${ct===7?' • ครบสัปดาห์ ✓':''}`;});
+ document.getElementById('daysDone').textContent=`${done} / ${total}`;document.getElementById('weeksDone').textContent=`${full} / ${Math.floor(total/7)}`;document.getElementById('pct').textContent=pct+'%';document.getElementById('fill').style.width=pct+'%';document.getElementById('progressNote').textContent=done===total?'ครบทุกวันแล้ว ถึงวันเป้าหมาย!':`ติ๊กผ่านแล้ว ${done} วัน (${full} สัปดาห์เต็ม) เหลืออีก ${total-done} วันตามตาราง`; }
+function countdown(){let now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());document.getElementById('remain').textContent=Math.max(0,Math.ceil((end-today)/dayMs));document.getElementById('targetText').textContent='เป้าหมาย: วันพุธที่ 7 เมษายน 2570';}
+document.getElementById('reset').onclick=()=>{if(confirm('ล้างเครื่องหมายรายวันที่ติ๊กไว้ทั้งหมด?')){checks={};save();render();}};countdown();render();
+</script></body></html>
